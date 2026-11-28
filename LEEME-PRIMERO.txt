@@ -1,0 +1,60 @@
+AXO — Aprende con tu ajolote (UniconHub Hack 2026)
+==================================================
+
+CÓMO ABRIRLO
+------------
+Opción 1 (la más fácil): doble clic en Axo.html.
+
+Opción 2 (recomendada para la demo): en esta carpeta, abre una terminal y corre
+    python -m http.server 8000
+y entra en el navegador a:
+    http://localhost:8000/Axo.html        (app del alumno)
+    http://localhost:8000/maestro.html    (vista de maestro)
+    http://localhost:8000/mascots/preview.html  (galería de mascotas)
+
+Para empezar desde cero: F12 -> Consola -> localStorage.clear() -> recargar.
+
+
+QUÉ SE AGREGÓ (frontend y animaciones)
+--------------------------------------
+- 3 mascotas animadas (ajolote, jaguar y quetzal) con 4 estados: tranquilo,
+  pensando, celebrando y dando ánimos.
+- 9 poses del ajolote con objetos: saludo, curioso, analizando, ¡tú puedes!,
+  leyendo, idea, dormido, estrella y graduado.
+- Botón "Compañero" (abajo a la derecha) para elegir mascota.
+- Escena de Inicio: la mascota cambia de pose y de mensaje según el avance del
+  diagnóstico.
+- Globos de la mascota que hacen preguntas para guiar, sin dar la respuesta.
+- Respuesta correcta en verde ("✓ ¡Correcto!") e incorrecta en ámbar
+  ("Intenta otra vez").
+- Botón "Todavía no lo sé" en el diagnóstico.
+- Resultados del diagnóstico con resumen y barras por habilidad.
+- "+XP", confeti y aviso al subir de nivel.
+- Vista de maestro (maestro.html) con 45 alumnos FICTICIOS: grupos de apoyo,
+  señales de razonamiento, mapa de habilidades y detalle por alumno.
+- Mejoras de UX: barras de avance visibles, tarjetas clicables, "Soy maestro →",
+  confirmación antes de borrar recompensas.
+
+
+ARCHIVOS IMPORTANTES
+--------------------
+docs/DEMO.md          Guion de 3 minutos para el pitch (qué decir y en qué orden).
+ui/README.md          Lista de cada cambio hecho a Axo.html (para reaplicarlos si
+                      se vuelve a compilar desde el código fuente).
+mascots/README.md     Cómo usar las mascotas y las poses.
+tools/build-mascots.mjs  Genera los SVG de las mascotas. Para cambiar una mascota
+                      se edita este archivo y se corre: node tools/build-mascots.mjs
+                      (no se editan los SVG a mano).
+presentacion-png/     Mascotas y poses en PNG con fondo transparente, para las
+                      diapositivas.
+
+
+IMPORTANTE
+----------
+- Axo.html es el archivo compilado. Lo nuevo vive en archivos aparte (ui/ y
+  mascots/), así que mejor no editar Axo.html directamente.
+- Los datos de la vista de maestro son inventados; no hay que presentarlos
+  como reales.
+- No hay IA: las pistas y preguntas de la mascota son reglas escritas a mano.
+
+Repositorio: https://github.com/CarlosParraBello/Unicon-Hub-Hackathon-Axo
